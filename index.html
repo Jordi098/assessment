@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Signature – Jordi Biever | TLE1 & TLE2</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --card: rgba(255, 255, 255, .06);
+            --card2: rgba(255, 255, 255, .04);
+            --border: rgba(255, 255, 255, .14);
+            --text: rgba(255, 255, 255, .92);
+            --muted: rgba(255, 255, 255, .72);
+            --accent: #7c5cff;
+            --radius: 16px;
+            --radius2: 14px;
+            --max: 1080px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Helvetica Neue", Helvetica;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.55;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        .wrap {
+            max-width: var(--max);
+            margin: 0 auto;
+            padding: 28px 18px 56px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: stretch;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .hero {
+            flex: 1 1 520px;
+            padding: 18px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .kicker {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            font-size: clamp(22px, 3.4vw, 34px);
+            line-height: 1.15;
+        }
+
+        .sub {
+            margin: 0;
+            color: var(--muted);
+            max-width: 70ch;
+        }
+
+        .actions {
+            flex: 0 1 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card {
+            padding: 16px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+        }
+
+        .card h3 {
+            margin: 0 0 6px;
+            font-size: 14px;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin: 14px 0 18px;
+        }
+
+        .tab {
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .04);
+            color: var(--muted);
+            padding: 10px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tab:hover {
+            border-color: rgba(255, 255, 255, .22);
+        }
+
+        .tab[aria-selected="true"] {
+            background: rgba(124, 92, 255, .18);
+            border-color: rgba(124, 92, 255, .45);
+            color: var(--text);
+        }
+
+        /* Content */
+        .pane {
+            display: none;
+            padding: 18px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .pane.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 940px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .actions {
+                flex-basis: 100%;
+            }
+        }
+
+        .section {
+            padding: 14px;
+            border-radius: var(--radius2);
+            background: var(--card2);
+            border: 1px solid rgba(255, 255, 255, .10);
+        }
+
+        .section h2 {
+            margin: 0 0 10px;
+            font-size: 16px;
+        }
+
+        .section h3 {
+            margin: 12px 0 8px;
+            font-size: 14px;
+        }
+
+        .small {
+            color: rgba(255, 255, 255, .62);
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .list {
+            margin: 8px 0 0;
+            padding-left: 18px;
+            color: var(--muted);
+        }
+
+        .list li {
+            margin: 7px 0;
+        }
+
+        .tagrow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tag {
+            font-size: 12px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .14);
+            background: rgba(255, 255, 255, .04);
+            color: var(--muted);
+        }
+
+        .tag.accent {
+            border-color: rgba(124, 92, 255, .45);
+            background: rgba(124, 92, 255, .12);
+            color: var(--text);
+        }
+
+        .tag.green {
+            border-color: rgba(34, 197, 94, .45);
+            background: rgba(34, 197, 94, .10);
+            color: var(--text);
+        }
+
+        .tag.warn {
+            border-color: rgba(245, 158, 11, .45);
+            background: rgba(245, 158, 11, .10);
+            color: var(--text);
+        }
+
+        .mutedbox {
+            border-left: 3px solid rgba(255, 255, 255, .16);
+            padding-left: 12px;
+            color: var(--muted);
+        }
+
+        .callout {
+            padding: 12px;
+            border-radius: 14px;
+            border: 1px solid rgba(124, 92, 255, .30);
+            background: rgba(124, 92, 255, .10);
+            color: var(--text);
+            margin-top: 10px;
+        }
+
+        .smart {
+            border-left: 3px solid rgba(34, 197, 94, .65);
+            padding-left: 12px;
+        }
+
+        footer {
+            margin-top: 18px;
+            color: rgba(255, 255, 255, .62);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        /* Buttons (hergebruik) */
+        .slide-btn {
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .04);
+            color: var(--text);
+            padding: 8px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+
+        .slideshow {
+            margin-top: 10px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .04);
+            border-radius: 14px;
+            padding: 12px;
+        }
+
+        .slides {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(0, 0, 0, .18);
+        }
+
+        .slide {
+            display: none;
+            margin: 0;
+        }
+
+        .slide.is-active {
+            display: block;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .slide-controls {
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .slide-btn {
+            appearance: none;
+            border: 1px solid rgba(255, 255, 255, .18);
+            background: rgba(255, 255, 255, .06);
+            color: rgba(255, 255, 255, .85);
+            padding: 8px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .slide-btn:hover {
+            border-color: rgba(255, 255, 255, .30);
+        }
+
+        .slide-dots {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            justify-content: center;
+            flex: 1 1 auto;
+        }
+
+        .slide-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            background: rgba(255, 255, 255, .10);
+            cursor: pointer;
+        }
+
+        .slide-dot.is-active {
+            background: rgba(124, 92, 255, .70);
+            border-color: rgba(124, 92, 255, .9);
+        }
+
+        .section {
+            margin-top: 18px;
+        }
+
+
+        .tile {
+            position: relative;
+            max-width: 560px;
+            margin: 12px auto 0;
+            padding: 22px 22px 18px;
+            border-radius: 14px;
+            border: 10px solid #0c2f66;
+            background: #f7f4ec;
+            color: #0c2f66;
+            box-shadow: 0 18px 60px rgba(0, 0, 0, .45),
+            inset 0 0 0 2px rgba(12, 47, 102, .35);
+        }
+
+        /* binnenrand */
+        .tile::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border-radius: 10px;
+            border: 2px solid rgba(12, 47, 102, .55);
+            pointer-events: none;
+        }
+
+        /* hoekornamenten */
+        .tile::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 14px;
+            background: radial-gradient(circle at 26px 26px, rgba(12, 47, 102, .9) 0 4px, transparent 5px),
+            radial-gradient(circle at calc(100% - 26px) 26px, rgba(12, 47, 102, .9) 0 4px, transparent 5px),
+            radial-gradient(circle at 26px calc(100% - 26px), rgba(12, 47, 102, .9) 0 4px, transparent 5px),
+            radial-gradient(circle at calc(100% - 26px) calc(100% - 26px), rgba(12, 47, 102, .9) 0 4px, transparent 5px),
+            radial-gradient(120px 90px at 18% 22%, rgba(12, 47, 102, .08), transparent 60%),
+            radial-gradient(120px 90px at 82% 22%, rgba(12, 47, 102, .08), transparent 60%),
+            radial-gradient(120px 90px at 18% 82%, rgba(12, 47, 102, .08), transparent 60%),
+            radial-gradient(120px 90px at 82% 82%, rgba(12, 47, 102, .08), transparent 60%);
+            pointer-events: none;
+        }
+
+        /* titel op tegel */
+        .tile h2 {
+            margin: 0 0 10px;
+            font-size: 18px;
+            text-align: center;
+            letter-spacing: .2px;
+            color: #0c2f66;
+        }
+
+        /* knop past bij tegel */
+        #shuffleSpreekwoorden {
+            display: block;
+            margin: 0 auto 12px;
+            border: 2px solid rgba(12, 47, 102, .65);
+            background: rgba(12, 47, 102, .08);
+            color: #0c2f66;
+            padding: 8px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        #shuffleSpreekwoorden:hover {
+            background: rgba(12, 47, 102, .14);
+        }
+
+        /* lijst / spreekwoord */
+        #spreekwoordenList {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        #spreekwoordenList li {
+            position: relative;
+            margin: 0;
+            padding: 16px 16px 18px;
+            border-radius: 12px;
+            border: 2px dashed rgba(12, 47, 102, .35);
+            background: rgba(255, 255, 255, .55);
+            text-align: center;
+            font-weight: 800;
+            font-size: 18px;
+            line-height: 1.35;
+            color: #0c2f66;
+            font-family: Georgia, "Times New Roman", serif; /* klassiek */
+        }
+
+        /* grote quotes */
+        #spreekwoordenList li::before {
+            content: "“";
+            position: absolute;
+            left: 14px;
+            top: 2px;
+            font-size: 34px;
+            color: rgba(12, 47, 102, .85);
+        }
+
+        #spreekwoordenList li::after {
+            content: "”";
+            position: absolute;
+            right: 14px;
+            bottom: -10px;
+            font-size: 34px;
+            color: rgba(12, 47, 102, .85);
+        }
+
+    </style>
+</head>
+
+<!DOCTYPE html>
+<body>
+
+<div class="wrap">
+
+    <header>
+        <div class="hero">
+            <div class="kicker">
+            </div>
+
+            <h1>Jordi Biever – Signature</h1>
+            <p class="sub">
+                Op deze pagina laat ik zien hoe ik mij heb ontwikkeld als Creative Technologist.
+                Dit doe ik aan de hand van mijn werk, mijn rol binnen projecten, de gebruikte methodes
+                en mijn reflectie op TLE1 en TLE2.
+            </p>
+        </div>
+
+
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Navigatie TLE tabs">
+        <button class="tab" role="tab" id="tab-tle1" aria-controls="pane-tle1" aria-selected="true">
+            TLE1 – YShelf
+        </button>
+        <button class="tab" role="tab" id="tab-tle2" aria-controls="pane-tle2" aria-selected="false">
+            TLE2 – EcoExplorer
+        </button>
+        <button class="tab" role="tab" id="tab-tegeltje" aria-controls="pane-tegeltje" aria-selected="false">Tegeltje
+        </button>
+    </nav>
+
+    <main>
+
+        <section class="pane" id="pane-tle1" role="tabpanel" aria-labelledby="tab-tle1">
+
+            <div class="section">
+                <h2>Projectomschrijving</h2>
+                <p class="mutedbox">
+                    YShelf is een digitale boekenkast waarin gebruikers boeken kunnen opslaan,
+                    ordenen in leeslijsten en aanbevelingen krijgen. Het platform bevat ook
+                    sociale functies zoals vrienden en profielen.
+                </p>
+
+                <div class="tagrow">
+                    <span class="tag accent">AI recommendations</span>
+                    <span class="tag accent">ChatGPT API</span>
+                    <span class="tag">Google Books API</span>
+                    <span class="tag warn">Usability testing</span>
+                </div>
+
+            </div>
+
+            <div class="grid">
+                <div class="section">
+                    <h2>Mijn bijdrage</h2>
+                    <ul class="list">
+                        <li>Ontwikkelen van AI-aanbevelingen op basis van de boekenkast van de gebruiker.</li>
+                        <li>Bouwen van een chatbot met de ChatGPT API voor boekensuggesties.</li>
+                        <li>Testen en verbeteren van functionaliteiten op basis van feedback.</li>
+                    </ul>
+
+                    <h3>Gebruikte methodes en tools</h3>
+                    <ul class="list">
+                        <li>MoSCoW-methode om eisen en wensen te prioriteren.</li>
+                        <li>Empathy Map om inzicht te krijgen in de gebruiker.</li>
+                        <li>Persona opgesteld om keuzes te onderbouwen.</li>
+                        <li>User journey om het leesproces in kaart te brengen.</li>
+                        <li>Timeline en toekomstscenario’s (backcasting).</li>
+                    </ul>
+                    <h3>In ontwikkeling</h3>
+                    <p class="mutedbox">
+                        Ik kan de methodes gebruiken, maar ik vind het soms lastig om te voelen dat er progressie is,
+                        omdat je vaak terug moet kijken en herhalen. Ook vond ik backcasting moeilijk.
+                        Ik wil hier beter in worden door dit eerder en vaker te oefenen.
+                    </p>
+                    <ul class="list">
+                        <li>Volgende keer wil ik per stap kort opschrijven: wat is het doel en wat levert het op?</li>
+                        <li>Bij backcasting wil ik beginnen met 1 duidelijke toekomstsituatie en dan stap voor stap
+                            terug.
+                        </li>
+                    </ul>
+                    <div class="callout">
+                        Door onderzoek en testen te combineren met ontwikkeling heb ik mijn keuzes
+                        beter kunnen onderbouwen.
+                    </div>
+
+                </div>
+
+                <aside class="section">
+                    <h2>Reflectie</h2>
+                    <p class="mutedbox">
+                        Ik heb geleerd dat niet elke feature automatisch waarde toevoegt.
+                        Door te testen bleek dat de chatbot minder werd gebruikt, waardoor de focus
+                        is verlegd naar AI-aanbevelingen als kernfunctionaliteit.
+                    </p>
+                    <h3>Reflectie op het proces</h3>
+                    <p class="mutedbox">
+                        Ik vond het soms lastig om steeds terug te gaan in het proces, omdat het voor mijn gevoel
+                        leek alsof er geen vooruitgang werd geboekt. Ik weet dat die progressie er wel was, maar
+                        doordat we vaak moesten herhalen en terugkijken voelde dat anders.
+                    </p>
+                    <p class="mutedbox">
+                        Ook vond ik backcasting ingewikkeld, omdat je vanuit een toekomstsituatie terug moet
+                        denken naar het heden. Je blijft daarbij steeds schakelen tussen toekomst en heden,
+                        wat ik in het begin verwarrend vond.
+                    </p>
+                    <p class="mutedbox">
+                        Uiteindelijk heb ik geleerd dat dit juist helpt om betere en beter onderbouwde keuzes
+                        te maken voor het product.
+                    </p>
+
+                    <h3>Wat ging goed</h3>
+                    <ul class="list">
+                        <li>Technisch sterke AI-integratie.</li>
+                        <li>Openstaan voor feedback en aanpassen van keuzes.</li>
+                    </ul>
+
+                    <h3>Wat kan beter</h3>
+                    <ul class="list">
+                        <li>Eerder testen of een feature wordt gevonden en begrepen.</li>
+                        <li>Duidelijker prioriteiten stellen binnen het team.</li>
+                    </ul>
+
+                    <h3>Actiepunten</h3>
+                    <div class="smart">
+                        <ul class="list">
+                            <li>Elke nieuwe feature testen met minimaal 3 gebruikers.</li>
+                            <li>Per iteratie focussen op één duidelijke verbetering.</li>
+                        </ul>
+                    </div>
+
+                </aside>
+            </div>
+        </section>
+
+        <section class="pane" id="pane-tle2" role="tabpanel" aria-labelledby="tab-tle2">
+
+            <div class="section">
+                <h2>Projectomschrijving</h2>
+                <p class="mutedbox">
+                    EcoExplorer is een webapp voor 12-jarige kinderen van OERRR.
+                    Het doel is om kinderen te motiveren om naar buiten te gaan via
+                    challenges, badges en ranks.
+                </p>
+
+                <div class="tagrow">
+                    <span class="tag green">Google Design Sprint</span>
+                    <span class="tag accent">AI experiment</span>
+                    <span class="tag">Mailgun</span>
+                    <span class="tag warn">Validatie</span>
+                    <span class="tag">Laravel</span>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="section">
+                    <h2>Mijn bijdrage</h2>
+                    <ul class="list">
+                        <li>Tech lead binnen het team.</li>
+                        <li>ERD gemaakt en database relaties opgezet (tabellen + koppelingen).</li>
+                        <li>Onderzoek gedaan naar AI voor het controleren van uploads.</li>
+                        <li>OpenAI getest voor beeldvergelijking en de resultaten geanalyseerd.</li>
+                        <li>Conclusie: AI was te duur / niet betrouwbaar genoeg voor deze toepassing.</li>
+                        <li>Alternatief uitgewerkt: ouder-goedkeuring via e-mail (Mailgun).</li>
+                    </ul>
+
+                    <h3>Gebruikte methodes</h3>
+                    <ul class="list">
+                        <li>Sketch.</li>
+                        <li>Crazy 8.</li>
+                        <li>Solution Sketch.</li>
+                        <li>Decide.</li>
+                        <li>Storyboard.</li>
+                    </ul>
+                    <h3>In ontwikkeling</h3>
+                    <p class="mutedbox">
+                        Ik heb geleerd om bij AI eerst research te doen (kosten, limieten, haalbaarheid)
+                        voordat ik ga bouwen. Dat had mij 10 euro en 1 dag werk kunnen besparen.
+                    </p>
+                    <ul class="list">
+                        <li>Eerst research, dan pas bouwen.</li>
+                        <li>Eerst kleine test, daarna uitbreiden.</li>
+                    </ul>
+
+                    <h3>Google Design Sprint – Slides</h3>
+                    <p class="mutedbox">
+                        Beelden van onze sprint-stappen.
+                    </p>
+
+                    <div class="slideshow" data-slideshow>
+                        <div class="slides">
+                            <figure class="slide is-active">
+                                <img src="images/sprint-01.png" alt="Sketch">
+                                <figcaption class="small">Sketch</figcaption>
+                            </figure>
+                            <figure class="slide">
+                                <img src="images/sprint-02.png" alt="Crazy 8">
+                                <figcaption class="small">Crazy 8</figcaption>
+                            </figure>
+                            <figure class="slide">
+                                <img src="images/sprint-03.png" alt="Decide">
+                                <figcaption class="small">Decide</figcaption>
+                            </figure>
+                            <figure class="slide">
+                                <img src="images/sprint-04.png" alt="Storyboard">
+                                <figcaption class="small">Storyboard</figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="slide-controls">
+                            <button class="slide-btn" type="button" data-prev>← Vorige</button>
+                            <div class="slide-dots" data-dots></div>
+                            <button class="slide-btn" type="button" data-next>Volgende →</button>
+                        </div>
+                    </div>
+
+
+                    <div class="callout">
+                        Door eerst te testen kon ik onderbouwd aantonen dat AI hier niet de beste oplossing was.
+                    </div>
+                </div>
+
+                <aside class="section">
+                    <h2>Reflectie</h2>
+                    <p class="mutedbox">
+                        In dit project heb ik geleerd om technische ideeën eerst te valideren
+                        voordat ik ze volledig uitwerk. Dit heeft geholpen om betere keuzes
+                        te maken voor het product en het team.
+                    </p>
+
+                    <h3>Wat ging goed</h3>
+                    <ul class="list">
+                        <li>Onderzoekend werken en aannames testen.</li>
+                        <li>Duidelijke onderbouwing van keuzes.</li>
+                    </ul>
+
+                    <h3>Wat kan beter</h3>
+                    <ul class="list">
+                        <li>Niet te veel taken tegelijk oppakken.</li>
+                        <li>Eerder afstemmen met het team.</li>
+                    </ul>
+
+
+                    <h3>Actiepunten</h3>
+                    <div class="smart">
+                        <ul class="list">
+                            <li>Voor elk experiment duidelijke stopcriteria bepalen.</li>
+                            <li>Werk vaker opdelen in kleine, overzichtelijke stappen.</li>
+                        </ul>
+                    </div>
+                </aside>
+            </div>
+        </section>
+        <section class="pane" id="pane-tegeltje" role="tabpanel" aria-labelledby="tab-tegeltje">
+            <div class="section">
+                <h2>Tegeltje</h2>
+
+                <div class="tile">
+                    <h2>Spreekwoorden</h2>
+
+                    <button class="slide-btn" id="shuffleSpreekwoorden" type="button">
+                        Nieuw spreekwoord
+                    </button>
+
+                    <ul id="spreekwoordenList"></ul>
+                </div>
+
+            </div>
+        </section>
+        <div class="section">
+            <h2>Kastboek</h2>
+
+            <h3>
+                Contagious – Jonah Berger
+            </h3>
+
+            <p class="mutedbox">
+                In het boek Contagious gaat het over waarom ideeën, producten en gedrag zich verspreiden.
+                Het boek beschrijft factoren die ervoor zorgen dat mensen iets willen delen of nadoen.
+            </p>
+
+            <h3>Belangrijke inzichten</h3>
+            <ul class="list">
+                <li>Mensen delen dingen die sociaal aantrekkelijk zijn.</li>
+                <li>Gedrag verspreidt zich sneller als het zichtbaar is.</li>
+                <li>Beloning en progressie zorgen voor motivatie.</li>
+                <li>Verhalen werken beter dan losse informatie.</li>
+            </ul>
+
+            <h3>Toepassing in mijn projecten</h3>
+            <ul class="list">
+                <li>Bij EcoExplorer zijn badges en ranks toegevoegd om motivatie te verhogen.</li>
+                <li>De challenges zijn zichtbaar gemaakt om kinderen te laten zien dat hun eigen challenge daadwerkelijk
+                    onderdeel is van het geheel en dus meetelt.
+                </li>
+                <li>Kleine beloningen zorgen ervoor dat gebruikers terugkomen.</li>
+            </ul>
+
+            <h3>Wat neem ik mee</h3>
+            <ul class="list">
+                <li>Ontwerpen met focus op motivatie en gedrag.</li>
+                <li>Functionaliteiten zichtbaar maken voor anderen.</li>
+                <li>Beloning gebruiken om betrokkenheid te vergroten.</li>
+            </ul>
+
+        </div>
+        <div class="section">
+            <h3>Methodes die ik ga meenemen</h3>
+
+            <p class="mutedbox">
+                De Google Design Sprint vond ik erg prettig om te gebruiken.
+                Het helpt om snel van een idee naar een getest prototype te gaan
+                en voorkomt dat je te lang blijft hangen in aannames.
+            </p>
+
+            <ul class="list">
+                <li>
+                    <strong>Google Design Sprint</strong> om in korte tijd ideeën te bedenken,
+                    te kiezen en te testen met gebruikers.
+                </li>
+                <li>
+                    <strong>Crazy 8</strong> om snel meerdere oplossingen te verzinnen
+                    zonder te veel te perfectioneren.
+                </li>
+                <li>
+                    <strong>Decide</strong> om duidelijke keuzes te maken en focus te houden
+                    in het team.
+                </li>
+                <li>
+                    <strong>Prototypen & testen</strong> om aannames te valideren voordat ik
+                    veel tijd ga steken in bouwen.
+                </li>
+            </ul>
+        </div>
+
+
+    </main>
+
+
+</div>
+<script>
+    (function () {
+        const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+        const panes = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+        function activate(tabId) {
+            tabs.forEach(t => {
+                const selected = (t.id === tabId);
+                t.setAttribute('aria-selected', String(selected));
+            });
+
+            panes.forEach(p => {
+                const isActive = (p.getAttribute('aria-labelledby') === tabId);
+                p.classList.toggle('active', isActive);
+            });
+
+            const activePane = panes.find(p => p.classList.contains('active'));
+            if (activePane) {
+                activePane.scrollIntoView({behavior: 'smooth', block: 'start'});
+            }
+        }
+
+        tabs.forEach(t => t.addEventListener('click', () => activate(t.id)));
+
+        document.addEventListener('keydown', (e) => {
+            if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+            const current = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+            if (current < 0) return;
+            const next = e.key === 'ArrowRight'
+                ? (current + 1) % tabs.length
+                : (current - 1 + tabs.length) % tabs.length;
+            tabs[next].focus();
+            activate(tabs[next].id);
+        });
+    })();
+    (function () {
+        const slideshows = Array.from(document.querySelectorAll("[data-slideshow]"));
+
+        slideshows.forEach((root) => {
+            const slides = Array.from(root.querySelectorAll(".slide"));
+            const prevBtn = root.querySelector("[data-prev]");
+            const nextBtn = root.querySelector("[data-next]");
+            const dotsWrap = root.querySelector("[data-dots]");
+
+            if (!slides.length) return;
+
+            let index = slides.findIndex(s => s.classList.contains("is-active"));
+            if (index < 0) index = 0;
+
+            dotsWrap.innerHTML = "";
+            const dots = slides.map((_, i) => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "slide-dot";
+                b.setAttribute("aria-label", `Ga naar slide ${i + 1}`);
+                b.addEventListener("click", () => goTo(i));
+                dotsWrap.appendChild(b);
+                return b;
+            });
+
+            function render() {
+                slides.forEach((s, i) => s.classList.toggle("is-active", i === index));
+                dots.forEach((d, i) => d.classList.toggle("is-active", i === index));
+            }
+
+            function goTo(i) {
+                index = (i + slides.length) % slides.length;
+                render();
+            }
+
+            function next() {
+                goTo(index + 1);
+            }
+
+            function prev() {
+                goTo(index - 1);
+            }
+
+            nextBtn?.addEventListener("click", next);
+            prevBtn?.addEventListener("click", prev);
+
+            render();
+
+            let timer = setInterval(next, 6000);
+            root.addEventListener("mouseenter", () => clearInterval(timer));
+            root.addEventListener("mouseleave", () => timer = setInterval(next, 6000));
+        });
+    })();
+
+    function getSpreekwoorden() {
+        return [
+            "Mosterd na de maaltijd.",
+            "Al draagt een aap een gouden ring, een aap blijft een aap.",
+            "Als de kat van huis is, dansen de muizen op tafel.",
+            "Wie het kleine niet eert, is het grote niet weerd.",
+            "Aan alle goede dingen komt een eind.",
+            "Wie A zegt, moet ook B zeggen.",
+            "De appel valt niet ver van de boom.",
+            "Haastige spoed is zelden goed.",
+            "Zoals het klokje thuis tikt, tikt het nergens.",
+            "Wat de boer niet kent, dat eet hij niet.",
+            "Eerlijk duurt het langst.",
+            "De aanhouder wint.",
+            "Wie niet waagt, die niet wint.",
+            "Hoge bomen vangen veel wind.",
+            "Een gegeven paard moet je niet in de bek kijken.",
+            "De pot verwijt de ketel.",
+            "Een ezel stoot zich niet twee keer aan dezelfde steen.",
+            "Waar rook is, is vuur.",
+            "Beter laat dan nooit."
+        ];
+    }
+
+    function getRandomItem(array) {
+        return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function showRandomSpreekwoord() {
+        const list = document.getElementById("spreekwoordenList");
+        if (!list) return;
+
+        const spreekwoord = getRandomItem(getSpreekwoorden());
+        list.innerHTML = `<li>${spreekwoord}</li>`;
+    }
+
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("shuffleSpreekwoorden");
+        if (btn) {
+            btn.addEventListener("click", showRandomSpreekwoord);
+            showRandomSpreekwoord();
+        }
+    });
+</script>
+</body>
+</html>
